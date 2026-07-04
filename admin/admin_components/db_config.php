@@ -1,10 +1,10 @@
 <?php
 require_once __DIR__ . '/env_loader.php';
 
-$hostname = env('DB_HOST', 'mysql');
-$username = env('DB_USERNAME', 'root');
-$password = env('DB_PASSWORD', 'root123');
-$database = env('DB_NAME', 'Hotelhub');
+$hostname = env('DB_HOST', 'hotelhub.c5g2s4csce9h.ap-south-1.rds.amazonaws.com');
+$username = env('DB_USERNAME', 'admin');
+$password = env('DB_PASSWORD', 'admin123');
+$database = env('DB_NAME', 'hotelhub');
 
 
 $con = mysqli_connect($hostname,$username,$password,$database);
