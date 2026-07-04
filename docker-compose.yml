@@ -1,0 +1,66 @@
+services:
+
+  app:
+    build: .
+    container_name: hotel-app
+    restart: always
+
+    ports:
+      - "80:80"
+
+    volumes:
+      - .:/var/www/html
+
+    env_file:
+      - .env
+
+    depends_on:
+      - mysql
+
+    networks:
+      - hotel-network
+
+  mysql:
+    image: mysql:8.0
+    container_name: hotel-db
+    restart: always
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: Hotelhub
+
+    ports:
+      - "3307:3306"
+
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+    networks:
+      - hotel-network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: hotel-phpmyadmin
+    restart: always
+
+    ports:
+      - "8080:80"
+
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: root123
+
+    depends_on:
+      - mysql
+
+    networks:
+      - hotel-network
+
+networks:
+  hotel-network:
+    driver: bridge
+
+volumes:
+  mysql-data:

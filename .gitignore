@@ -1,0 +1,14 @@
+# Environment & secrets
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Logs & temp
+*.log
+admin/admin_components/mpdf/vendor/mpdf/mpdf/tmp/*
